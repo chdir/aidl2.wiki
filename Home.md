@@ -1,3 +1,13 @@
+### Processor options
+
+To modify the behavior of aidl2 annotation processor you can
+pass following [options](https://docs.oracle.com/javase/6/docs/technotes/tools/solaris/javac.html#standard) to it:
+
+* `aidl2_log_to_files` enables logging to file. If you specify a filename, that location will be used, otherwise
+expect a `processor.log` to be created inside directory with generated source files
+* `aidl2_dontwarn` suppresses all aidl2-specific warnings/errors (about passing `Object` as parameter etc.) Standard
+Javac wanrnings/errors and errors, caused by incorrect interface definition, won't be affected.
+
 ### Limitations/Known Issues
 
 * JDK 6 *may* work, but isn't supported, since it is no longer supported by it's
