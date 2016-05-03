@@ -1,7 +1,7 @@
 ### Processor options
 
 To modify the behavior of aidl2 annotation processor you can
-pass following [options](https://docs.oracle.com/javase/6/docs/technotes/tools/solaris/javac.html#standard) to it:
+pass following [processor options](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) to it:
 
 * `aidl2_log_to_files` enables logging to log file. If you specify a filename, that location will be used, otherwise
 expect a `processor.log` to be created inside directory with generated source files
