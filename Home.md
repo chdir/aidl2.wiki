@@ -33,20 +33,6 @@ such classes will apply. This applies only to subtypes of Serializable/Externali
 Java compilers or way AIDL2 handles certain types. You are highly unlikely to
 see those unless you use complex generic types.
 
-* Passing invalid expressions as annotation parameters may not be correctly detected
-during validation step and results in runtime exception during compilation with Javac.
-
-    Example:
-
-    ```java
-    // will fail to compile with ugly message, asking you to send a bug report :(
-    @AIDL(SomeNonExistingType.DESCRIPTOR)
-    ```
-
-    This is due to limitations of Javac, which converts erroneous "types" to strings
-    before passing them to AnnotationValueVisitor. This also happens with other annotation
-    processors, such as ButterKnife.
-
 * Generated implementations of interfaces, containing intersection types, may fail to
 compile with source versions before Java 8.
 
