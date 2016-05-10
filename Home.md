@@ -45,6 +45,17 @@ of generated code are irrelevant.
 
 ### Limitations/Known Issues
 
+Following features of aidl tool are not (yet?) supported:
+
+* Maps
+* Pure `out` and `inout` parameters
+* Generating C++ code
+
+Aidl2 won't work with Google's Jack and other compilers incompatible with post-Java 5 language.
+It is not tested for compatibility with Eclipse Java compiler, but any feedback is welcome.
+
+In addition there is a number of known limitations, that aren't currently on roadmap:
+
 * Checked exceptions are pretty much not supported.
 
 * JDK 6 *may* work, but isn't supported, since it is no longer supported by it's
