@@ -43,8 +43,7 @@ Many subtle changes to the way user's Java code is written can affect runtime AB
 Furthermore, the library itself is still unstable and the way types are written to Parcel
 may change anytime.
 
-Naturally, you are expected to include generated code in library package, so those qualities
-of generated code are irrelevant.
+Naturally, you are expected to bundle both sides of generated code (server and client stubs) in same library package, so those qualities of generated code would be irrelevant.
 
 ### Limitations/Known Issues
 
