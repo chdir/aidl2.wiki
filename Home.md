@@ -66,9 +66,7 @@ In addition there is a number of known limitations, that aren't currently on roa
 * JDK 6 *may* work, but isn't supported, since it is no longer supported by it's
 creator and developers of Javapoet.
 
-* Nullability annotations on types and type arguments are supported, but won't
-work, because Android standard library does not have `ElementType.TYPE_USE` and
-`ElementType.TYPE_PARAMETER`.
+* Nullability annotations on types and type arguments (aka Java 8 type annotations) are supported, but won't have any effect on generated code until Java 9 (see #2).
 
 * Due to permissive nature of AIDL2 interfaces it may be possible to (accidentally)
 serialize an inner/anonymous class or lambda. All [usual caveats][5] of serializing
