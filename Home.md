@@ -66,7 +66,7 @@ In addition there is a number of known limitations, that aren't currently on roa
 * JDK 6 *may* work, but isn't supported, since it is no longer supported by it's
 creator and developers of Javapoet.
 
-* Nullability annotations on types and type arguments (aka Java 8 type annotations) are supported, but won't have any effect on generated code until Java 9 (see https://github.com/chdir/aidl2/issues/2).
+* Nullability annotations on types and type arguments (aka Java 8 type annotations) are supported, but won't have any effect on generated code without JDK 9 (see https://github.com/chdir/aidl2/issues/2).
 
 * Due to permissive nature of AIDL2 interfaces it may be possible to (accidentally)
 serialize an inner/anonymous class or lambda. All [usual caveats][5] of serializing
