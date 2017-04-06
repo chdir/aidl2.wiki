@@ -27,6 +27,8 @@ an effect of crashing with NullPointerException if the other side *does* pass a 
 of annotations is applied recursivly: annotating a method as @NotNull will mark it's parameters as
 non-null by default, annotating a `List` parameter will apply the same qualifier to it's contents.
 
+You can use custom transaction ids for individual via the @Call annotation.
+
 ### Stability of generated code
 
 *Note: this section is directed towards people, who may want to distribute IPC stubs in libraries. If you simply use AIDL2 for IPC communications within a single app, you can safely ignore everything written here.*
@@ -46,7 +48,7 @@ may change.
 
 It is recommended that you bundle both sides of generated code (server and client stubs) in same library package to avoid ABI compatibility issues.
 
-AIDL2 will try to help you by calculating a hash of library interface, but don't rely on it too much: the hashing is imperfect and does not account for internal structure of Parcelable classes and other non-primitive arguments. You can disable it using `aidl2_use_versioning` [processor argument][1].
+AIDL2 will try to help you by calculating a rough "hash" of library interface and checking it at runtime, but don't rely on that too much: the hashing is imperfect and does not account for internal structure of Parcelable classes and other non-primitive arguments. You can disable it using `aidl2_use_versioning` [processor argument][1].
 
 ### Limitations/Known Issues
 
