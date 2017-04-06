@@ -29,10 +29,11 @@ non-null by default, annotating a `List` parameter will apply the same qualifier
 
 ### Stability of generated code
 
-Unlike the aidl tool this library does not currently offer any gurantees, that generated code
-will remain stable and cross-compatible between library versions and even separate compiler invocations.
+*Note: this section is directed towards people, who may want to distribute IPC stubs in libraries. If you simply use AIDL2 for IPC communications within a single app, you can safely ignore everything written here.*
 
-Many subtle changes to the way user's Java code is written can affect runtime ABI of generated code:
+Like the aidl tool this library attempts to keep generated code stable and cross-compatible between library versions and even separate compiler invocations.
+
+Many subtle changes to the way user's Java code is written will affect runtime ABI of generated code:
 
 1. Marking a type as secure/insecure
 2. Marking individual methods and parameters as nullable/non-null
@@ -41,15 +42,16 @@ Many subtle changes to the way user's Java code is written can affect runtime AB
 5. Adding/removing constructor of involved Collection type
 
 Furthermore, the library itself is still unstable and the way types are written to Parcel
-may change anytime.
+may change.
 
-Naturally, you are expected to bundle both sides of generated code (server and client stubs) in same library package, so those qualities of generated code would be irrelevant.
+It is recommended that you bundle both sides of generated code (server and client stubs) in same library package to avoid ABI compatibility issues.
+
+AIDL2 will try to help you by calculating a hash of library interface, but don't rely on it too much: the hashing is imperfect and does not account for internal structure of Parcelable classes and other non-primitive arguments. You can disable it using `aidl2_use_versioning` [processor argument][1].
 
 ### Limitations/Known Issues
 
 Following features of aidl tool are not (yet?) supported:
 
-* Maps
 * Pure `out` and `inout` parameters
 * Generating C++ code
 
