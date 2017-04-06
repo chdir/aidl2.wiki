@@ -57,8 +57,7 @@ Following features of aidl tool are not (yet?) supported:
 * Pure `out` and `inout` parameters
 * Generating C++ code
 
-Aidl2 won't work with Google's Jack and other compilers incompatible with post-Java 5 language.
-It is not tested for compatibility with Eclipse Java compiler, but any feedback is welcome.
+Aidl2 might run under Eclipse Java compiler, but some features will not work (in particular generics and wildcards in method parameters are buggy due to limitations of Eclipse compiler).
 
 In addition there is a number of known limitations, that aren't currently on roadmap:
 
